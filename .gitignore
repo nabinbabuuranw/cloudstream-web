@@ -4,3 +4,8 @@ node_modules
 *.db
 .prisma-engines
 tsconfig.tsbuildinfo
+
+.open-next
+.wrangler
+.dev.vars
+.dev.vars.*

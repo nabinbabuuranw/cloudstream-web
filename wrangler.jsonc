@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cloudstream-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    // Workers isolates are short-lived: the in-process setInterval scheduler
+    // cannot run here. Use a Cron Trigger / external cron hitting a sync
+    // endpoint instead (see CLOUDFLARE.md).
+    "DISABLE_SCHEDULER": "1"
+  },
+  "observability": {
+    "enabled": true
+  }
+  // Secrets are set with `wrangler secret put`, never committed:
+  //   DATABASE_URL    (Neon pooled connection string)
+  //   ADMIN_EMAIL, ADMIN_PASSWORD, TMDB_API_KEY (optional)
+}
