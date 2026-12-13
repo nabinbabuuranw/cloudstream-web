@@ -83,3 +83,15 @@ curl -X POST -H "x-cron-secret: $CRON_SECRET" \
   same caveat as the multi-instance Node deployment.
 
 <!-- Cloudflare build trigger: 2026-12-13 -->
+
+## Database tables on Cloudflare
+
+`prisma db push`/seed do not run automatically on Workers. Two options:
+
+1. Set `DATABASE_URL` (and `ADMIN_PASSWORD`) as Cloudflare **build
+   variables** — `npm run build:cf` then runs db push + idempotent seed
+   before the OpenNext build.
+2. Or after deploy, create tables + admin + official repository with:
+   `curl -X POST -H "x-setup-secret: <ADMIN_PASSWORD>" https://<worker>/api/admin/setup`
+   (idempotent, safe to repeat; catalog seed still needs option 1 or
+   admin import).

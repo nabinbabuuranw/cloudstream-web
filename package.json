@@ -10,7 +10,7 @@
     "db:seed": "node prisma/seed.mjs",
     "test": "vitest run",
     "smoke": "node tests/smoke.mjs",
-    "build:cf": "prisma generate && opennextjs-cloudflare build",
+    "build:cf": "node scripts/db-setup.mjs && prisma generate && opennextjs-cloudflare build",
     "preview:cf": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:cf": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"

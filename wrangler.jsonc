@@ -12,12 +12,17 @@
     // Workers isolates are short-lived: the in-process setInterval scheduler
     // cannot run here. Use a Cron Trigger / external cron hitting a sync
     // endpoint instead (see CLOUDFLARE.md).
-    "DISABLE_SCHEDULER": "1"
+    "DISABLE_SCHEDULER": "1",
+    "ADMIN_EMAIL": "nabinuranw333@gmail.com"
   },
+  // Keep dashboard-set vars/secrets (DATABASE_URL, ADMIN_PASSWORD) on deploy.
+  "keep_vars": true,
   "observability": {
     "enabled": true
   }
   // Secrets are set with `wrangler secret put`, never committed:
   //   DATABASE_URL    (Neon pooled connection string)
-  //   ADMIN_EMAIL, ADMIN_PASSWORD, TMDB_API_KEY (optional)
+  //   ADMIN_PASSWORD, TMDB_API_KEY (optional)
+  // NOTE: for build-time table creation also set DATABASE_URL as a
+  // Cloudflare *build* variable, or POST /api/admin/setup after deploy.
 }
