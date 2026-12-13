@@ -1,0 +1,1 @@
+export default function NotFound(){return <div className='mt-16 text-center'><h1 className='text-4xl font-bold'>404</h1><p className='text-slate-400 mt-2'>Page not found.</p><a className='btn mt-4' href='/'>Home</a></div>}
