@@ -81,3 +81,5 @@ curl -X POST -H "x-cron-secret: $CRON_SECRET" \
   can take a few seconds.
 - In-memory rate limiting is per-isolate on Workers (best-effort),
   same caveat as the multi-instance Node deployment.
+
+<!-- Cloudflare build trigger: 2026-12-13 -->
